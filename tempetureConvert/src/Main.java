@@ -27,10 +27,9 @@ public class Main {
                 System.out.println("Invalid input, please leave a space");
                 continue;
             }
-
-            spaceIndex = temperature.indexOf(" ");
-            temp = temperature.substring(0, spaceIndex);
-            unit = temperature.substring(spaceIndex + 1, spaceIndex + 2);
+            String[] parts = temperature.split(" ");
+            temp = parts[0];
+            unit = parts[1];
             numTemp = Double.parseDouble(temp);
             newTemp = (unit.equals("c")) ? (numTemp * 9 / 5) + 32 : (numTemp - 32) * 5 / 9;
             unit = map.get(unit);
